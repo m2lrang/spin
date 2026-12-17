@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💜</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(#ede8ff,#dcd2ff);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#2a1b4d;text-align:center;word-break:keep-all}
+.card{width:100%;max-width:340px;background:#fff;border:2px solid #d5c8fa;border-radius:26px;padding:30px 24px 22px;box-shadow:0 14px 40px rgba(124,84,230,.22)}
+.tag{display:inline-block;padding:5px 13px;border:1px solid #d5c8fa;border-radius:99px;background:#f2eeff;color:#5b3fa8;font-size:12px;font-weight:800;letter-spacing:.5px}
+.tag i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#8456e8;vertical-align:middle}
+.heart{font-size:40px;line-height:1.2;margin:10px 0 4px}
+h1{font-size:18px;line-height:1.4;text-wrap:balance}
+p{margin:8px 0 20px;font-size:13.5px;color:#6b5d8c}
+input,button{width:100%;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;text-align:center}
+input{height:54px;padding:0 6px;border:2px solid #d5c8fa;background:#f9f8ff;color:#2a1b4d;outline:0}
+input:focus{border-color:#8456e8;box-shadow:0 0 0 4px #e6dcff}
+button{height:50px;margin-top:14px;border:0;background:#8456e8;color:#fff;cursor:pointer}
+#msg{min-height:36px;margin-top:12px;font-size:13px;font-weight:700;line-height:1.5;color:#c93a4b}
+#msg.ok{color:#7a4be0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tag"><i></i>SPIN-SPIN →</div>
+  <div class="heart">💜</div>
+  <h1 id="title"></h1>
+  <p>위 문장을 그대로 따라 입력하면 이동해요</p>
+  <form id="form">
+    <input id="answer" autocomplete="off" aria-label="문장 입력">
+    <button>입장하기</button>
+  </form>
+  <div id="msg" role="status"></div>
+</main>
+<script>
+// ▼ 여기 두 줄만 바꾸면 돼요
+const PHRASE = "늠냥이 사랑해";
+const LINK = "https://spin-spin.com/melangm2lang";
+// ▲
+
+const $ = id => document.getElementById(id);
+const clean = s => s.normalize("NFC").trim().replace(/\s+/g, " ");
+document.title = "💜 " + PHRASE;
+$("title").textContent = '"' + PHRASE + '"';
+$("answer").placeholder = PHRASE;
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const ok = clean($("answer").value) === clean(PHRASE);
+  $("msg").className = ok ? "ok" : "";
+  $("msg").textContent = ok ? "이동 중이에요 💜" : '"' + PHRASE + '" 문장을 입력해 주세요 💜';
+  if (ok) location.href = LINK;
+  else $("answer").select();
+};
+</script>
+</body>
+</html>
